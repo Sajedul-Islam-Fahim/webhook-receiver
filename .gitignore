@@ -1,0 +1,15 @@
+# Dependencies
+webhook-receiver-api/vendor/
+webhook-receiver-web/node_modules/
+
+# Environment files
+webhook-receiver-api/.env
+webhook-receiver-web/.env
+
+# Laravel specific
+webhook-receiver-api/storage/logs/*
+webhook-receiver-api/bootstrap/cache/*
+
+# OS
+.DS_Store
+Thumbs.db
