@@ -34,16 +34,17 @@ class WebhookEndpointController extends Controller
         return response()->json($endpoint, 201);
     }
 
-    public function show(WebhookEndpoint $webhookEndpoint)
+    public function show(WebhookEndpoint $endpoint)
     {
-        $this->authorize('view', $webhookEndpoint);
-        $webhookEndpoint->endpoint_url = $webhookEndpoint->endpoint_url;
-        return response()->json($webhookEndpoint);
+        $this->authorize('view', $endpoint);
+        $endpoint->endpoint_url = $endpoint->endpoint_url;
+        return response()->json($endpoint);
     }
 
-    public function update(Request $request, WebhookEndpoint $webhookEndpoint)
+
+    public function update(Request $request, WebhookEndpoint $endpoint)
     {
-        $this->authorize('update', $webhookEndpoint);
+        $this->authorize('update', $endpoint);
 
         $data = $request->validate([
             'name'             => 'sometimes|required|string|max:255',
@@ -52,17 +53,17 @@ class WebhookEndpointController extends Controller
             'is_active'        => 'boolean',
         ]);
 
-        $webhookEndpoint->update($data);
-        $webhookEndpoint->endpoint_url = $webhookEndpoint->endpoint_url;
+        $endpoint->update($data);
+        $endpoint->endpoint_url = $endpoint->endpoint_url;
 
-        return response()->json($webhookEndpoint);
+        return response()->json($endpoint);
     }
 
-    public function destroy(WebhookEndpoint $webhookEndpoint)
+    public function destroy(WebhookEndpoint $endpoint)
     {
-        $this->authorize('delete', $webhookEndpoint);
-        $webhookEndpoint->logs()->delete();
-        $webhookEndpoint->delete();
+        $this->authorize('delete', $endpoint);
+        $endpoint->logs()->delete();
+        $endpoint->delete();
 
         return response()->json(['message' => 'Endpoint deleted successfully']);
     }
